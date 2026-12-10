@@ -1,0 +1,44 @@
+; Engine configuration file.
+; Projeto final de Inteligência Artificial para Jogos — "Fuga do Distrito"
+; Abrir com Godot 4.3 ou superior (Project Manager > Import > selecionar este ficheiro).
+
+config_version=5
+
+[application]
+
+config/name="Fuga do Distrito"
+config/description="Stealth top-down 2D que demonstra algoritmos de IA para jogos (steering, A*, FSM, Behavior Trees, perceção, flocking, aprendizagem)."
+run/main_scene="res://scenes/main/main_menu.tscn"
+config/features=PackedStringArray("4.3", "GL Compatibility")
+config/icon="res://icon.svg"
+
+[autoload]
+
+EventBus="*res://scripts/managers/event_bus.gd"
+DebugSettings="*res://scripts/managers/debug_settings.gd"
+DifficultyManager="*res://scripts/ai/learning/difficulty_manager.gd"
+GameManager="*res://scripts/managers/game_manager.gd"
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+
+[layer_names]
+
+2d_physics/layer_1="world"
+2d_physics/layer_2="player"
+2d_physics/layer_3="npc"
+2d_physics/layer_4="pickups"
+
+[physics]
+
+common/physics_ticks_per_second=60
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+environment/defaults/default_clear_color=Color(0.09, 0.1, 0.12, 1)

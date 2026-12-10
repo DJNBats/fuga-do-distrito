@@ -1,0 +1,3 @@
+# Fins de linha iguais para todos (Windows, Linux, macOS)
+* text=auto eol=lf
+*.png binary

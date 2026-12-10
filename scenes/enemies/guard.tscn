@@ -1,0 +1,57 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="Script" path="res://scripts/ai/agents/guard.gd" id="1_guard"]
+[ext_resource type="Script" path="res://scripts/ai/fsm/state_machine.gd" id="2_fsm"]
+[ext_resource type="Script" path="res://scripts/ai/fsm/guard_states/patrol_state.gd" id="3_patrol"]
+[ext_resource type="Script" path="res://scripts/ai/fsm/guard_states/investigate_state.gd" id="4_investigate"]
+[ext_resource type="Script" path="res://scripts/ai/fsm/guard_states/chase_state.gd" id="5_chase"]
+[ext_resource type="Script" path="res://scripts/ai/fsm/guard_states/attack_state.gd" id="6_attack"]
+[ext_resource type="Script" path="res://scripts/ai/fsm/guard_states/search_state.gd" id="7_search"]
+[ext_resource type="Script" path="res://scripts/ai/fsm/guard_states/flee_state.gd" id="8_flee"]
+[ext_resource type="Script" path="res://scripts/ai/fsm/guard_states/call_reinforcements_state.gd" id="9_call"]
+[ext_resource type="Script" path="res://scripts/ai/fsm/guard_states/return_to_post_state.gd" id="10_return"]
+[ext_resource type="Script" path="res://scripts/ai/perception/perception.gd" id="11_perception"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_guard"]
+radius = 12.0
+
+[node name="Guard" type="CharacterBody2D"]
+collision_layer = 4
+collision_mask = 1
+motion_mode = 1
+script = ExtResource("1_guard")
+body_color = Color(0.86, 0.3, 0.3, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_guard")
+
+[node name="Perception" type="Node2D" parent="."]
+script = ExtResource("11_perception")
+
+[node name="StateMachine" type="Node" parent="."]
+script = ExtResource("2_fsm")
+initial_state = "Patrol"
+
+[node name="Patrol" type="Node" parent="StateMachine"]
+script = ExtResource("3_patrol")
+
+[node name="Investigate" type="Node" parent="StateMachine"]
+script = ExtResource("4_investigate")
+
+[node name="Chase" type="Node" parent="StateMachine"]
+script = ExtResource("5_chase")
+
+[node name="Attack" type="Node" parent="StateMachine"]
+script = ExtResource("6_attack")
+
+[node name="Search" type="Node" parent="StateMachine"]
+script = ExtResource("7_search")
+
+[node name="Flee" type="Node" parent="StateMachine"]
+script = ExtResource("8_flee")
+
+[node name="CallReinforcements" type="Node" parent="StateMachine"]
+script = ExtResource("9_call")
+
+[node name="ReturnToPost" type="Node" parent="StateMachine"]
+script = ExtResource("10_return")

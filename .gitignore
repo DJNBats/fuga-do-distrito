@@ -1,0 +1,6 @@
+# Godot 4: cache de importação (gerada automaticamente)
+.godot/
+
+# Exportações
+build/
+*.tmp
