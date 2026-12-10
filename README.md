@@ -2,6 +2,9 @@
 
 **Projeto final de Inteligência Artificial para Jogos** · 4.º ano de Engenharia Informática e Telecomunicações
 
+**Autores:** Dalton Baptista e Flávio Monteiro<br>
+**Professor:** Estanislau Lima
+
 Feito em Godot 4 (2D), só com GDScript e formas geométricas simples.
 
 ![Mapa completo do jogo, com os guardas, os seus campos de visão e as rotas de patrulha](documentation/imagens/mapa.png)
