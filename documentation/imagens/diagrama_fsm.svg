@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 540" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="Estados do guarda e o que o faz mudar de um para outro">
+  <defs>
+    <marker id="seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#5b6472"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="998" height="538" rx="14" fill="#ffffff" stroke="#d0d7de" stroke-width="2"/>
+
+  <g fill="none" stroke="#5b6472" stroke-width="2" marker-end="url(#seta)">
+    <path d="M18 113 H38"/>
+    <path d="M200 113 H398"/>
+    <path d="M560 113 H758"/>
+    <path d="M120 90 C120 22 840 22 840 88"/>
+    <path d="M440 136 L190 258"/>
+    <path d="M840 136 V258"/>
+    <path d="M760 283 H562"/>
+    <path d="M400 283 H202"/>
+    <path d="M120 260 V138"/>
+    <path d="M815 306 V418"/>
+    <path d="M865 420 V308"/>
+    <path d="M760 443 H562"/>
+    <path d="M785 306 L535 418"/>
+    <path d="M400 443 C260 443 120 400 120 308"/>
+  </g>
+  <circle cx="14" cy="113" r="6" fill="#5b6472"/>
+
+  <g font-size="17" font-weight="600" text-anchor="middle">
+    <g fill="#e3f5e6" stroke="#2f9e44" stroke-width="2">
+      <rect x="40" y="90" width="160" height="46" rx="10"/><rect x="40" y="260" width="160" height="46" rx="10"/>
+    </g>
+    <g fill="#fff4cc" stroke="#e0a100" stroke-width="2">
+      <rect x="400" y="90" width="160" height="46" rx="10"/><rect x="400" y="260" width="160" height="46" rx="10"/>
+    </g>
+    <g fill="#fde3e3" stroke="#d64545" stroke-width="2">
+      <rect x="760" y="90" width="160" height="46" rx="10"/><rect x="760" y="260" width="160" height="46" rx="10"/><rect x="760" y="420" width="160" height="46" rx="10"/>
+    </g>
+    <rect x="400" y="420" width="160" height="46" rx="10" fill="#e2ecfb" stroke="#3b73c9" stroke-width="2"/>
+    <g fill="#1f2328">
+      <text x="120" y="119">Patrulhar</text><text x="480" y="119">Investigar</text><text x="840" y="119">Pedir reforços</text>
+      <text x="120" y="289">Voltar ao posto</text><text x="480" y="289">Procurar</text><text x="840" y="289">Perseguir</text>
+      <text x="480" y="449">Fugir</text><text x="840" y="449">Atacar</text>
+    </g>
+  </g>
+
+  <g font-size="14" fill="#454c56" text-anchor="middle">
+    <text x="480" y="30">viu o jogador</text>
+    <text x="298" y="86">ouviu ou</text><text x="298" y="103">vislumbrou algo</text>
+    <text x="658" y="103">viu o jogador</text>
+    <text x="662" y="273">perdeu-o de vista</text>
+    <text x="302" y="273">desistiu</text>
+    <text x="662" y="462">vida baixa</text>
+  </g>
+  <g font-size="14" fill="#454c56">
+    <text x="130" y="178">chegou</text><text x="130" y="195">ao posto</text>
+    <text x="338" y="206">não era nada</text>
+    <text x="850" y="193">avisou pelo</text><text x="850" y="210">rádio</text>
+    <text x="874" y="360">o jogador</text><text x="874" y="377">afastou-se</text>
+    <text x="806" y="382" text-anchor="end">está perto</text>
+    <text x="640" y="352" text-anchor="end">vida baixa</text>
+    <text x="222" y="408">recuperou</text>
+  </g>
+
+  <g font-size="14" fill="#454c56">
+    <rect x="212" y="499" width="16" height="16" rx="4" fill="#e3f5e6" stroke="#2f9e44" stroke-width="2"/><text x="236" y="512">calmo</text>
+    <rect x="322" y="499" width="16" height="16" rx="4" fill="#fff4cc" stroke="#e0a100" stroke-width="2"/><text x="346" y="512">desconfiado</text>
+    <rect x="474" y="499" width="16" height="16" rx="4" fill="#fde3e3" stroke="#d64545" stroke-width="2"/><text x="498" y="512">detetou o jogador</text>
+    <rect x="660" y="499" width="16" height="16" rx="4" fill="#e2ecfb" stroke="#3b73c9" stroke-width="2"/><text x="684" y="512">ferido</text>
+  </g>
+</svg>

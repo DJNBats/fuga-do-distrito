@@ -1,6 +1,7 @@
 # Fuga do Distrito
 
 **Projeto final de Inteligência Artificial para Jogos** · 4.º ano de Engenharia Informática e Telecomunicações
+
 Feito em Godot 4 (2D), só com GDScript e formas geométricas simples.
 
 ![Mapa completo do jogo, com os guardas, os seus campos de visão e as rotas de patrulha](documentation/imagens/mapa.png)
@@ -57,14 +58,9 @@ A comparação completa das seis ideias está em [Decisão e design](documentati
 
 ## Como pensa um guarda
 
-Todos os inimigos seguem os mesmos três passos, dezenas de vezes por segundo:
+Todos os inimigos repetem os mesmos três passos, 60 vezes por segundo:
 
-```mermaid
-flowchart LR
-    A["1 · PERCEBER<br/>O que vejo? O que ouço?<br/>Onde o vi pela última vez?"] --> B["2 · DECIDIR<br/>Patrulho, investigo,<br/>persigo ou fujo?"]
-    B --> C["3 · MOVER<br/>Que caminho faço?<br/>Como evito obstáculos?"]
-    C --> A
-```
+![Ciclo de um inimigo: perceber, decidir e mover, sempre a repetir](documentation/imagens/diagrama_ciclo.svg)
 
 No código, cada passo está separado dos outros. Por isso foi possível dar ao Guarda uma FSM e ao Elite uma Behavior Tree **sem mudar nada na forma como veem ou andam**.
 
@@ -139,24 +135,7 @@ Código: [`grid_pathfinder.gd`](scripts/ai/pathfinding/grid_pathfinder.gd) · [`
 
 O guarda está sempre em **um** de 8 estados, e só muda quando acontece alguma coisa:
 
-```mermaid
-stateDiagram-v2
-    state "Pedir reforços" as PedirReforcos
-    [*] --> Patrulhar
-    Patrulhar --> Investigar: ouviu ou vislumbrou algo
-    Investigar --> Voltar: não era nada
-    Patrulhar --> PedirReforcos: viu o jogador
-    Investigar --> PedirReforcos: viu o jogador
-    PedirReforcos --> Perseguir: avisou pelo rádio
-    Perseguir --> Atacar: está perto
-    Atacar --> Perseguir: o jogador afastou-se
-    Perseguir --> Procurar: perdeu-o de vista
-    Procurar --> Voltar: desistiu
-    Voltar --> Patrulhar: chegou ao posto
-    Atacar --> Fugir: vida baixa
-    Perseguir --> Fugir: vida baixa
-    Fugir --> Voltar: recuperou
-```
+![Os 8 estados do guarda e o que o faz mudar de um para outro](documentation/imagens/diagrama_fsm.svg)
 
 O diagrama mostra as mudanças principais. Há dois casos que valem para quase todos os estados: com vida baixa, o guarda foge; e se já pediu reforços há pouco tempo, passa logo à perseguição.
 
